@@ -178,7 +178,7 @@ public function attach_record_id() {
 ## Logic\Repository
 * extends `\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_Logic_Repository`
 
-Саме цей клас має бути переданий як параметр у метод [`ScenariosManager::set_logic_manager`](https://github.com/girafffee/jfb-custom-gateway/wiki/PHP-%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D1%96%D0%BD%D1%83/_edit#scenariosmanager__construct).
+Саме цей клас має бути переданий як параметр у метод [`ScenariosManager::set_logic_manager`](https://github.com/girafffee/jfb-custom-gateway/wiki/PHP-%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D1%96%D0%BD%D1%83#scenariosmanager__construct).
 
 ### Logic\Repository::rep_instances `(\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_Logic_Base[])`
 В цьому методі має повертатись масив об'єктів. Тобто в межах нашого прикладу це `Logic\PayNow` та інші.
@@ -200,7 +200,7 @@ public function attach_record_id() {
 ## View\Repository
 * extends `\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenarios_View_Repository`
 
-Саме цей клас має бути переданий як параметр у метод [`ScenariosManager::set_view_manager`](https://github.com/girafffee/jfb-custom-gateway/wiki/PHP-%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D1%96%D0%BD%D1%83/_edit#scenariosmanager__construct).
+Саме цей клас має бути переданий як параметр у метод [`ScenariosManager::set_view_manager`](https://github.com/girafffee/jfb-custom-gateway/wiki/PHP-%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D1%96%D0%BD%D1%83#scenariosmanager__construct).
 
 ### Logic\Repository::rep_instances `(\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_View_Base[])`
 В цьому методі має повертатись масив об'єктів. Тобто в межах нашого прикладу це `View\PayNow` та інші.

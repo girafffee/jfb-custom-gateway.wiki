@@ -48,7 +48,7 @@ return \Jet_FB_Custom_Gateway\ScenariosManager::instance()->get_logic( $this );
 ### GatewayController::query_scenario `(\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_Logic_Base)`
 Робить те саме, що і минулий метод `get_logic`. Але цей виконується на етапі після (не) проходження платіжного шлюзу. 
 
-### GatewayController::additional_editor_data (`array`)
+### GatewayController::additional_editor_data `(array)`
 Цей метод використовується для передачі локалізованих даних на сторінку редагування форми. Вам не слід видаляти ті елементи масиву, що вже визначені
 ```php
 return array_merge(
@@ -109,10 +109,10 @@ public static function register_assets() {
 * extends `\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_Logic_Base`
 * use `Connectors\PayNowConnector`
 
-### Logic\PayNow::$resource_id (int)
+### Logic\PayNow::$resource_id `(int)`
 ID новоствореного запису у кастомній SQL-таблиці *_jet_fb_payments або *_jet_fb_subscriptions
 
-### Logic\PayNow::after_actions (void)
+### Logic\PayNow::after_actions `(void)`
 Тут ви можете виконати такі дії:
 
 1. Створіть екземпляр платежу за допомогою API запиту
@@ -162,14 +162,54 @@ public function attach_record_id() {
 }
 ```
 
+### Logic\PayNow::process_after `(void)`
+Тут ви повинні перевірити статус свого платежу, а потім оновити його дані згідно прикладу:
+[\Jet_Form_Builder\Gateways\Paypal\Scenarios_Logic\Pay_Now::save_payment](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/gateways/paypal/scenarios-logic/pay-now.php#L238)
+
+### Logic\PayNow::query_token `(string)`
+Цей метод має повертати унікальний рядок, який використовується для пошуку платежу або підписку у базі даних. Надалі цей токен може використовуватись як ID для запиту до API платіжної системи.
+
+### Logic\PayNow::query_scenario_row `(array)`
+Запускається після збереження маркера сценарію, при отриманні метаданих форми. Зберігає результат у `queried_row`. Ви можете використовувати наступний метод: [`\Jet_Form_Builder\Gateways\Query_Views\Payment_With_Record_View::findOne`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/gateways/paypal/scenarios-logic/pay-now.php#L167)
+
+### Logic\PayNow::get_failed_statuses `(array)`
+Назви статусів, через які має повертатися помилка.
+
 ## Logic\Repository
+* extends `\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_Logic_Repository`
+
+Саме цей клас має бути переданий як параметр у метод [`ScenariosManager::set_logic_manager`](https://github.com/girafffee/jfb-custom-gateway/wiki/PHP-%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D1%96%D0%BD%D1%83/_edit#scenariosmanager__construct).
+
+### \Jet_FB_Custom_Gateway\Logic\Repository::rep_instances `(\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_Logic_Base[])`
+В цьому методі має повертатись масив об'єктів. Тобто в межах нашого прикладу це `Logic\PayNow` та інші.
 
 ---
 ## View\PayNow
+* extends`\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_View_Base`
+* use `Connectors\PayNowConnector`
+
+### View\PayNow::get_title `(string)`
+Назва сценарію, що буде видна у переліку при налаштуванні форми.
+
+### View\PayNow::get_editor_labels `(array)` 
+Необов'язковий метод. Повертає масив, з ключами та їх відповідними назвами. Він локалізується в особливому форматі, щоб мати відносно легкий доступ до цих назв у React-компоненті налаштувань сценарію.
+
+### View\PayNow::get_editor_data `(array)`
+Використовується для локалізації інших даних, для передачі їх до React-компонентів. В нашому прикладі, через цей метод передається абсолютний URL до REST-endpoint'у.
 
 ## View\Repository
+* extends `\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenarios_View_Repository`
+
+Саме цей клас має бути переданий як параметр у метод [`ScenariosManager::set_view_manager`](https://github.com/girafffee/jfb-custom-gateway/wiki/PHP-%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%BB%D0%B0%D0%B3%D1%96%D0%BD%D1%83/_edit#scenariosmanager__construct).
+
+### \Jet_FB_Custom_Gateway\Logic\Repository::rep_instances `(\Jet_Form_Builder\Gateways\Scenarios_Abstract\Scenario_View_Base[])`
+В цьому методі має повертатись масив об'єктів. Тобто в межах нашого прикладу це `View\PayNow` та інші.
 
 ---
 ## RestApi\Controller
+* extends `\Jet_Form_Builder\Rest_Api\Rest_Api_Controller_Base`
+
+### RestApi\Controller::routes `(\Jet_Form_Builder\Rest_Api\Rest_Api_Endpoint_Base[])`
+В цьому методі має повертатись масив об'єктів. Тобто в межах нашого прикладу це `RestApi\FetchPayNowEditor` та інші.
 
 ## RestApi\FetchPayNowEditor
